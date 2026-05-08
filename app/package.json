@@ -4,7 +4,7 @@
   "private": true,
   "description": "Capacitor wrapper for the 01V96 Remote web frontend served by the Node backend.",
   "scripts": {
-    "start": "echo \"Este wrapper mobile não inicia o backend. Execute 'npm start' na raiz do repositório e abra o app após configurar o IP em capacitor.config.json.\"",
+    "start": "echo \"Este wrapper mobile não inicia o backend. Execute 'npm start' na raiz do repositório e abra o app após configurar o IP em capacitor.config.ts.\"",
     "sync": "npx cap sync",
     "android": "npx cap open android",
     "ios": "npx cap open ios"
