@@ -7,7 +7,10 @@
     <title>01V96 - LIVE SAFE</title>
     <link rel="stylesheet" href="style.css">
     <!-- UI UPDATE: 2026-04-12 -->
-    <script src="/socket.io/socket.io.js"></script>
+    <script src="modules/config.js"></script>
+    <script>
+        document.write(`<script src="${window.mixerApiUrl('/socket.io/socket.io.js')}"><\/script>`);
+    </script>
 </head>
 
 <body>

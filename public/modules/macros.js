@@ -25,7 +25,7 @@ async function initMacros() {
 
 async function detectCurrentPreset() {
     try {
-        const res = await fetch('/api/macros/hosts');
+        const res = await fetch(window.mixerApiUrl('/api/macros/hosts'));
         const hosts = await res.json() || [];
         const currentUrl = window.location.href.toLowerCase();
         const hostname = window.location.hostname.toLowerCase();
@@ -67,7 +67,7 @@ window.toggleSharedSync = async function(enabled) {
     if (enabled) {
         try {
             await saveGlobalSlotsManifest();
-            const resp = await fetch(`/api/macros/sync?preset=${encodeURIComponent(currentPreset)}`, { method: 'POST' });
+            const resp = await fetch(window.mixerApiUrl(`/api/macros/sync?preset=${encodeURIComponent(currentPreset)}`), { method: 'POST' });
             if (!resp.ok) {
                 const err = await resp.json().catch(() => ({}));
                 console.warn('⚠️ Falha ao iniciar sync:', err);
@@ -112,7 +112,7 @@ window.toggleSharedSync = async function(enabled) {
 
 async function performUnshare() {
     try {
-        const resp = await fetch(`/api/macros/sync?preset=${encodeURIComponent(currentPreset)}`, { method: 'DELETE' });
+        const resp = await fetch(window.mixerApiUrl(`/api/macros/sync?preset=${encodeURIComponent(currentPreset)}`), { method: 'DELETE' });
         if (!resp.ok) {
             const err = await resp.json().catch(() => ({}));
             console.warn('⚠️ Falha ao remover preset remoto:', err);
@@ -144,7 +144,7 @@ window.openPresetPicker = async function () {
     document.getElementById('macroPresetModal').style.display = 'flex';
 
     try {
-        const res = await fetch('/api/macros/slots');
+        const res = await fetch(window.mixerApiUrl('/api/macros/slots'));
         const data = await res.json() || {};
         const keys = Object.keys(data);
         list.innerHTML = '';
@@ -178,7 +178,7 @@ window.openPresetPicker = async function () {
 
 async function fetchProtectedPresets() {
     try {
-        const res = await fetch('/api/macros/hosts');
+        const res = await fetch(window.mixerApiUrl('/api/macros/hosts'));
         const hosts = await res.json() || [];
         protectedPresets = ['default', ...hosts.map(h => h.preset)];
     } catch (e) { protectedPresets = ['default']; }
@@ -206,7 +206,7 @@ function askDeletePreset(name) {
 window.confirmDeletePreset = async function () {
     if (!presetToDelete) return;
     try {
-        const res = await fetch(`/api/macros/slots?preset=${presetToDelete}`, { method: 'DELETE' });
+        const res = await fetch(window.mixerApiUrl(`/api/macros/slots?preset=${encodeURIComponent(presetToDelete)}`), { method: 'DELETE' });
         if (res.ok) {
             console.log(`🗑️ Preset [${presetToDelete}] deletado.`);
             document.getElementById('macroDeleteConfirmModal').style.display = 'none';
@@ -258,14 +258,14 @@ window.savePresetAs = async function () {
 
 async function refreshAvailableScripts() {
     try {
-        const res = await fetch('/api/macros');
+        const res = await fetch(window.mixerApiUrl('/api/macros'));
         availableScripts = await res.json() || [];
     } catch (e) { availableScripts = []; }
 }
 
 async function loadGlobalSlotsManifest() {
     try {
-        const res = await fetch(`/api/macros/slots?preset=${currentPreset}`);
+        const res = await fetch(window.mixerApiUrl(`/api/macros/slots?preset=${encodeURIComponent(currentPreset)}`));
         const data = await res.json() || {};
         
         // Separa os slots da configuração global embutida
@@ -289,7 +289,7 @@ async function saveGlobalSlotsManifest() {
         const syncShared = localStorage.getItem(`macro_sync_shared_${currentPreset}`) === 'true';
         // Pacote unificado para salvar
         const payload = { ...assignedMacros, globalConfig: globalMacroConfig };
-        await fetch(`/api/macros/slots?preset=${currentPreset}&syncShared=${syncShared}`, {
+        await fetch(window.mixerApiUrl(`/api/macros/slots?preset=${encodeURIComponent(currentPreset)}&syncShared=${syncShared}`), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -414,7 +414,7 @@ async function completeMacroMove(targetIndex) {
         renderMacros();
 
         try {
-            await fetch(`/api/macros/swap?preset=${currentPreset}`, {
+            await fetch(window.mixerApiUrl(`/api/macros/swap?preset=${encodeURIComponent(currentPreset)}`), {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ from: fromIndex, to: targetIndex })
             });
