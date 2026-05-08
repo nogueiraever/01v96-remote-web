@@ -40,7 +40,7 @@ window.MixerAPI = {
     // 🌐 COMUNICAÇÃO EXTERNA
     network: {
         fetch: async (url, options = {}) => {
-            const res = await fetch('/api/macros/proxy/http', {
+            const res = await fetch(window.mixerApiUrl('/api/macros/proxy/http'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ url, options })
@@ -48,7 +48,7 @@ window.MixerAPI = {
             return res.json();
         },
         udpSend: async (host, port, data) => {
-            return fetch('/api/macros/proxy/udp', {
+            return fetch(window.mixerApiUrl('/api/macros/proxy/udp'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ host, port, data })
